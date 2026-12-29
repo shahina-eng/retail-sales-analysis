@@ -1,20 +1,91 @@
 # Retail Sales & Business Performance Analysis
 
 **Author:** Shahina Muthukumar  
-**Focus:** Business Intelligence, retail analytics and data-driven decision support  
-**Tools:** SQL (SQLite), Excel and Power BI (planned)
+**Project type:** Independent portfolio project using a sample dataset  
+**Tools:** CSV, SQL (SQLite), HTML, CSS and JavaScript; Power BI report planned
+
+## Live interactive preview
+
+**[Open the interactive browser dashboard](https://shahina-eng.github.io/retail-sales-analysis/)**
+
+The browser dashboard reads `Superstore_Sales.csv` from this repository and provides region and category filters, headline KPIs, category and region comparisons, monthly sales bars, and a list of loss-making sub-categories. It is a lightweight HTML/CSS/JavaScript preview, not a Power BI report.
+
+To publish the preview, open **Settings → Pages** in this repository and set:
+- Source: **Deploy from a branch**
+- Branch: **main**
+- Folder: **/(root)**
+- Save
+
+GitHub Pages will then publish the `index.html` file at the preview URL above.
 
 ## Project overview
 
-This portfolio project analyses a sample retail transactions dataset to understand sales performance, profitability, product mix, customer segments, regional results and shipping-mode performance.
+This project explores a sample retail transactions dataset to understand sales, profit, product mix, customer segments, regional performance and shipping modes. It translates transaction-level data into business questions and decision-support views.
 
-The aim is to turn order-line data into clear business questions and reproducible analysis. The dataset is a practice/sample dataset; it does not represent a real employer or client.
+The dataset is a practice/sample dataset; it is not confidential employer or client data. This is an independent portfolio exercise and is not presented as work completed for a previous employer.
+
+## Dataset profile and validated findings
+
+The figures below were calculated directly from the CSV currently stored in this repository. They are specific to this file; figures from other Superstore examples may differ.
+
+| Metric | Result |
+|---|---:|
+| Transaction rows | 10,194 |
+| Distinct orders | 5,111 |
+| Distinct customers | 804 |
+| Date range in source file | 3 Jan 2023 – 30 Dec 2026 |
+| Units sold | 38,654 |
+| Total sales | $2,326,534.35 |
+| Total profit | $292,296.81 |
+| Average row-level discount | 15.54% |
+| Overall profit margin | 12.56% |
+
+**Date note:** The source file includes records dated 30 December 2026, one day after the validation date of 29 December 2026. Treat this as a sample dataset date, not a statement about real-world current trading.
+
+### Category performance
+
+| Category | Sales | Profit | Profit margin |
+|---|---:|---:|---:|
+| Technology | $839,893.28 | $146,543.38 | 17.45% |
+| Furniture | $754,747.76 | $19,730.00 | 2.61% |
+| Office Supplies | $731,893.31 | $126,023.44 | 17.22% |
+
+Technology has the highest sales and profit. Furniture has meaningful sales but a much lower profit margin than the other categories.
+
+### Regional performance
+
+| Region | Sales | Profit | Profit margin |
+|---|---:|---:|---:|
+| West | $739,813.61 | $110,798.82 | 14.98% |
+| East | $691,828.17 | $94,883.26 | 13.71% |
+| Central | $503,170.67 | $39,865.31 | 7.92% |
+| South | $391,721.91 | $46,749.43 | 11.93% |
+
+West leads on sales and profit. Central has the lowest regional profit margin and is a candidate for deeper product-mix and discount review.
+
+### Sub-categories with negative profit
+
+| Sub-category | Sales | Profit | Profit margin |
+|---|---:|---:|---:|
+| Tables | $208,020.18 | -$17,753.21 | -8.53% |
+| Bookcases | $115,361.20 | -$3,632.07 | -3.15% |
+| Supplies | $46,725.50 | -$1,171.39 | -2.51% |
+
+Tables is the largest loss contributor among these sub-categories. Further analysis should investigate individual products, selling prices and discounts before recommending changes.
+
+### Other observations
+
+- Consumer is the largest customer segment by sales at $1,170,659.79.
+- Standard Class contributes $1,378,840.55 in sales (approximately 59.27% of total sales).
+- The average discount is the simple average across transaction lines; it is not weighted by sales.
+
+These comparisons are descriptive. They do not establish that discount levels or shipping mode cause changes in profitability.
 
 ## Business questions
 
 1. What are the overall sales, profit, order and customer totals?
-2. Which product categories and sub-categories contribute most to sales and profit?
-3. Which sub-categories generate negative profit and warrant further review?
+2. Which categories and sub-categories contribute most to sales and profit?
+3. Which sub-categories record negative profit?
 4. How do sales and profit vary across regions and customer segments?
 5. How do shipping modes compare by sales, profit and order count?
 6. Which customers and products contribute the most sales?
@@ -26,69 +97,60 @@ The aim is to turn order-line data into clear business questions and reproducibl
 ```text
 retail-sales-analysis/
 ├── README.md
+├── index.html
 ├── Superstore_Sales.csv
-└── sql/
-    └── 01_sales_analysis.sql
+├── sql/
+│   ├── 01_sales_analysis.sql
+│   └── 02_monthly_trends.sql
+├── documentation/
+│   └── validated_findings.md
+└── powerbi/
+    └── measure_reference.md
 ```
-
-## Dataset
-
-The source file is `Superstore_Sales.csv`. The CSV headers used by the SQL script are:
-
-- Order details: `Row ID`, `Order ID`, `Order Date`, `Ship Date`, `Ship Mode`
-- Customer: `Customer ID`, `Customer Name`, `Segment`
-- Geography: `Country/Region`, `City`, `State/Province`, `Postal Code`, `Region`
-- Product: `Product ID`, `Category`, `Sub-Category`, `Product Name`
-- Measures: `Sales`, `Quantity`, `Discount`, `Profit`
-
-The file currently in this repository is the dataset used for this analysis. Results from other Superstore projects should not be assumed to apply to this file.
 
 ## Run the SQL analysis on macOS
 
-The SQL script uses SQLite syntax and the actual column names in the CSV.
+The SQL scripts use SQLite syntax and the actual column names in the CSV.
 
 1. Install [DB Browser for SQLite](https://sqlitebrowser.org/).
-2. Open DB Browser and create a new database, for example `retail_sales.db`.
+2. Create a new database, for example `retail_sales.db`.
 3. Choose **File → Import → Table from CSV file**.
 4. Select `Superstore_Sales.csv`.
-5. Set the table name to `superstore_sales` and ensure the option to use the first row as column names is enabled.
-6. Open the **Execute SQL** tab.
-7. Open or paste the queries from `sql/01_sales_analysis.sql` and run them.
+5. Name the table `superstore_sales` and ensure the first row is used as column names.
+6. Open the **Execute SQL** tab and run `sql/01_sales_analysis.sql`.
+7. Run `sql/02_monthly_trends.sql` for the monthly trend.
 
-Check that numeric fields such as Sales, Quantity, Discount and Profit were imported as numeric values. If any field imported as text, correct its type or cast it during analysis.
+The source date format is day/month/two-digit-year (for example, `03/01/23`). The monthly query explicitly converts this format before grouping. Confirm that numeric fields are imported as numeric values.
 
-## Analysis files
+## Power BI report plan
 
-### SQL exploration and business analysis
+[`powerbi/measure_reference.md`](powerbi/measure_reference.md) contains proposed DAX measures and a four-page report plan:
 
-[`sql/01_sales_analysis.sql`](sql/01_sales_analysis.sql) contains queries for:
+1. Executive Overview
+2. Product Performance
+3. Customer and Region
+4. Shipping and Discounts
 
-- Dataset size, distinct orders and customers
-- Executive sales and profit KPIs
-- Category and sub-category performance
-- Loss-making sub-categories
-- Regional and segment performance
-- Shipping-mode comparison
-- Top customers and products
-- Discount-level analysis
-- Basic missing-value checks
+**The Power BI Desktop report has not yet been created or validated.** Power BI Desktop is a Windows application; the interactive browser preview in `index.html` is separate from a .pbix report.
 
-## Current project status
+## Validation and project status
 
-- [x] Sample dataset uploaded
-- [x] Initial SQLite analysis queries added
-- [ ] Execute queries and validate outputs
-- [ ] Document findings supported by the query results
-- [ ] Build and validate a Power BI report
-- [ ] Add screenshots of the completed report
-- [ ] Add dashboard measures and modelling documentation
+- [x] Sample CSV uploaded to GitHub
+- [x] CSV parsed and baseline metrics independently calculated
+- [x] SQL analysis scripts committed
+- [x] Findings documented from the current CSV
+- [x] Interactive browser dashboard added
+- [ ] Run the SQL scripts in SQLite and compare their outputs with the documented findings
+- [ ] Enable GitHub Pages and verify the live preview
+- [ ] Build and validate a Power BI Desktop report
+- [ ] Add genuine screenshots of the completed Power BI report
 
-This repository is an in-progress portfolio project. The SQL file has been committed but its results have **not yet been validated**. No Power BI report is being presented as completed at this stage.
+The CSV baseline values in this README and in `documentation/validated_findings.md` were computed from the uploaded file. The SQL scripts are provided to reproduce the analysis, but have not yet been executed in a local SQLite engine.
 
 ## Reference and attribution
 
-The dashboard layout and business-question approach are informed by reviewing [toniker10/superstore-powerbi-dashboard](https://github.com/toniker10/superstore-powerbi-dashboard). That repository is the original author's work. This repository does not claim the original author's PBIX, screenshots, calculations or analysis as Shahina's work. Any future reuse of third-party files or assets will retain the relevant licence and attribution.
+The project's selection of business questions and dashboard structure was informed by reviewing [toniker10/superstore-powerbi-dashboard](https://github.com/toniker10/superstore-powerbi-dashboard). That repository belongs to its original author. This repository does not contain or claim the original author's PBIX file, screenshots or written analysis. The browser dashboard here is a separate implementation based on the CSV in this repository. Any future reuse of third-party code or assets will retain the applicable licence and attribution.
 
 ## Next steps
 
-The next stage is to run the SQL queries against the uploaded CSV, interpret the actual outputs, and then develop an independently customised dashboard based on those validated findings.
+Reproduce the SQL findings in SQLite, verify the GitHub Pages preview, and build an independently customised Power BI report from the same dataset.
