@@ -96,9 +96,14 @@ These comparisons are descriptive. They do not establish that discount levels or
 
 ```text
 retail-sales-analysis/
+├── .github/
+│   └── workflows/
+│       └── validate-sql.yml
 ├── README.md
-├── index.html
+├── index.html                 # Interactive browser dashboard
 ├── Superstore_Sales.csv
+├── scripts/
+│   └── validate_sql.py        # Imports CSV and runs SQL in SQLite
 ├── sql/
 │   ├── 01_sales_analysis.sql
 │   └── 02_monthly_trends.sql
@@ -148,6 +153,7 @@ To enable its live preview, open **Settings → Pages** in this repository and s
 - [x] Sample CSV uploaded to GitHub
 - [x] CSV parsed and baseline metrics independently calculated
 - [x] SQL analysis scripts committed
+- [x] Automated SQLite validation script and GitHub Actions workflow committed
 - [x] Findings documented from the current CSV
 - [x] Interactive browser dashboard added
 - [x] Dashboard linked from the personal portfolio website
