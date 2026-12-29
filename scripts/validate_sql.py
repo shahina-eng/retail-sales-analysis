@@ -61,6 +61,8 @@ def execute_sql_file(connection: sqlite3.Connection, path: Path) -> None:
     statement_buffer = ""
 
     for line in source.splitlines():
+        if not statement_buffer.strip() and line.lstrip().startswith("--"):
+            continue
         statement_buffer += line + "\n"
         if sqlite3.complete_statement(statement_buffer):
             statement = statement_buffer.strip()
