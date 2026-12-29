@@ -1,0 +1,58 @@
+-- Create these measures in a dedicated Measures table or the Superstore_Sales table.
+
+Total Sales =
+SUM ( 'Superstore_Sales'[Sales] )
+
+Total Profit =
+SUM ( 'Superstore_Sales'[Profit] )
+
+Total Orders =
+DISTINCTCOUNT ( 'Superstore_Sales'[Order ID] )
+
+Total Customers =
+DISTINCTCOUNT ( 'Superstore_Sales'[Customer ID] )
+
+Units Sold =
+SUM ( 'Superstore_Sales'[Quantity] )
+
+Profit Margin % =
+DIVIDE ( [Total Profit], [Total Sales], 0 )
+
+Average Order Value =
+DIVIDE ( [Total Sales], [Total Orders], 0 )
+
+Average Discount % =
+AVERAGE ( 'Superstore_Sales'[Discount] )
+
+Profit per Order =
+DIVIDE ( [Total Profit], [Total Orders], 0 )
+
+Loss-Making Sub-Categories =
+COUNTROWS (
+    FILTER (
+        VALUES ( 'Superstore_Sales'[Sub-Category] ),
+        CALCULATE ( [Total Profit] ) < 0
+    )
+)
+
+-- Optional date table:
+-- Create this as a calculated table. Then mark Calendar[Date]
+-- as the date column and create a one-to-many relationship
+-- Calendar[Date] -> Superstore_Sales[Order Date].
+
+Calendar =
+ADDCOLUMNS (
+    CALENDAR (
+        MIN ( 'Superstore_Sales'[Order Date] ),
+        MAX ( 'Superstore_Sales'[Order Date] )
+    ),
+    "Year", YEAR ( [Date] ),
+    "Quarter", "Q" & FORMAT ( [Date], "Q" ),
+    "Month Number", MONTH ( [Date] ),
+    "Month", FORMAT ( [Date], "MMM" ),
+    "Year-Month", FORMAT ( [Date], "YYYY-MM" )
+)
+
+-- After creating Calendar, select Calendar[Month] and use
+-- Sort by column -> Calendar[Month Number].
+-- For multiple years, use Calendar[Year-Month] on trend axes.
