@@ -122,6 +122,16 @@ The SQL scripts use SQLite syntax and the actual column names in the CSV.
 
 The source date format is day/month/two-digit-year (for example, `03/01/23`). The monthly query explicitly converts this format before grouping. Confirm that numeric fields are imported as numeric values.
 
+## Interactive browser dashboard
+
+[`index.html`](index.html) is an independently implemented browser dashboard. It loads the CSV in this repository and provides interactive region and category filters, KPI cards, category and regional comparisons, a monthly sales trend, and a loss-making sub-category table.
+
+To enable its live preview, open **Settings → Pages** in this repository and select **Deploy from a branch → main → /(root)**, then save. Once GitHub Pages finishes publishing, the dashboard will be available at:
+
+[https://shahina-eng.github.io/retail-sales-analysis/](https://shahina-eng.github.io/retail-sales-analysis/)
+
+[`documentation/validated_findings.md`](documentation/validated_findings.md) contains the dataset-specific baseline findings. The SQL analysis is in [`sql/01_sales_analysis.sql`](sql/01_sales_analysis.sql) and the monthly trend query is in [`sql/02_monthly_trends.sql`](sql/02_monthly_trends.sql).
+
 ## Power BI report plan
 
 [`powerbi/measure_reference.md`](powerbi/measure_reference.md) contains proposed DAX measures and a four-page report plan:
@@ -140,6 +150,7 @@ The source date format is day/month/two-digit-year (for example, `03/01/23`). Th
 - [x] SQL analysis scripts committed
 - [x] Findings documented from the current CSV
 - [x] Interactive browser dashboard added
+- [x] Dashboard linked from the personal portfolio website
 - [ ] Run the SQL scripts in SQLite and compare their outputs with the documented findings
 - [ ] Enable GitHub Pages and verify the live preview
 - [ ] Build and validate a Power BI Desktop report
