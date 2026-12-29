@@ -6,7 +6,9 @@
 
 ## Live interactive preview
 
-**[Open the interactive browser dashboard](https://shahina-eng.github.io/retail-sales-analysis/)**
+**Dashboard preview URL:** [https://shahina-eng.github.io/retail-sales-analysis/](https://shahina-eng.github.io/retail-sales-analysis/)
+
+**Publishing status:** The dashboard files are committed, but GitHub Pages has not yet been enabled for this repository. Enable it using **Settings → Pages → Deploy from a branch → main → /(root) → Save**. After the first deployment completes, open the preview URL above.
 
 The browser dashboard reads `Superstore_Sales.csv` from this repository and provides region and category filters, headline KPIs, category and region comparisons, monthly sales bars, and a list of loss-making sub-categories. It is a lightweight HTML/CSS/JavaScript preview, not a Power BI report.
 
@@ -154,15 +156,16 @@ To enable its live preview, open **Settings → Pages** in this repository and s
 - [x] CSV parsed and baseline metrics independently calculated
 - [x] SQL analysis scripts committed
 - [x] Automated SQLite validation script and GitHub Actions workflow committed
+- [x] GitHub Actions SQLite validation completed successfully
 - [x] Findings documented from the current CSV
 - [x] Interactive browser dashboard added
 - [x] Dashboard linked from the personal portfolio website
-- [ ] Run the SQL scripts in SQLite and compare their outputs with the documented findings
-- [ ] Enable GitHub Pages and verify the live preview
+- [x] Run both SQL scripts in GitHub Actions using SQLite and verify baseline figures
+- [ ] Enable GitHub Pages and verify the published browser dashboard
 - [ ] Build and validate a Power BI Desktop report
 - [ ] Add genuine screenshots of the completed Power BI report
 
-The CSV baseline values in this README and in `documentation/validated_findings.md` were computed from the uploaded file. The SQL scripts are provided to reproduce the analysis, but have not yet been executed in a local SQLite engine.
+The CSV baseline values in this README and in `documentation/validated_findings.md` were computed from the uploaded file. Both SQL scripts have now been executed successfully by the repository's GitHub Actions validation workflow, using an in-memory SQLite database. The workflow also checked the row count, distinct orders, distinct customers, total sales and total profit against the documented baseline.
 
 ## Reference and attribution
 
