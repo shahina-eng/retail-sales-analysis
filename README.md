@@ -2,23 +2,17 @@
 
 **Author:** Shahina Muthukumar  
 **Project type:** Independent portfolio project using a sample dataset  
-**Tools:** CSV, SQL (SQLite), HTML, CSS and JavaScript; Power BI report planned
+**Tools:** CSV, SQL (SQLite), Power BI (Power Query, DAX and report visuals), HTML, CSS and JavaScript
 
 ## Live interactive preview
 
 **Dashboard preview URL:** [https://shahina-eng.github.io/retail-sales-analysis/](https://shahina-eng.github.io/retail-sales-analysis/)
 
-**Publishing status:** The dashboard files are committed, but GitHub Pages has not yet been enabled for this repository. Enable it using **Settings → Pages → Deploy from a branch → main → /(root) → Save**. After the first deployment completes, open the preview URL above.
+**Publishing status:** The interactive browser dashboard is published through GitHub Pages and available at the preview URL above.
 
 The browser dashboard reads `Superstore_Sales.csv` from this repository and provides region and category filters, headline KPIs, category and region comparisons, monthly sales bars, and a list of loss-making sub-categories. It is a lightweight HTML/CSS/JavaScript preview, not a Power BI report.
 
-To publish the preview, open **Settings → Pages** in this repository and set:
-- Source: **Deploy from a branch**
-- Branch: **main**
-- Folder: **/(root)**
-- Save
-
-GitHub Pages will then publish the `index.html` file at the preview URL above.
+The published page is a browser-based companion to the Power BI report. It is independently implemented and does not run Power BI visuals.
 
 ## Project overview
 
@@ -101,18 +95,22 @@ retail-sales-analysis/
 ├── .github/
 │   └── workflows/
 │       └── validate-sql.yml
-├── README.md
-├── index.html                 # Interactive browser dashboard
-├── Superstore_Sales.csv
+├── documentation/
+│   └── validated_findings.md
+├── powerbi/
+│   ├── Power_Query_M.pq
+│   ├── measure_reference.md
+│   ├── measures.dax
+│   ├── report_build_guide.md
+│   └── superstoresdashboard.pbix
 ├── scripts/
-│   └── validate_sql.py        # Imports CSV and runs SQL in SQLite
+│   └── validate_sql.py
 ├── sql/
 │   ├── 01_sales_analysis.sql
 │   └── 02_monthly_trends.sql
-├── documentation/
-│   └── validated_findings.md
-└── powerbi/
-    └── measure_reference.md
+├── README.md
+├── Superstore_Sales.csv
+└── index.html
 ```
 
 ## Run the SQL analysis on macOS
@@ -133,22 +131,23 @@ The source date format is day/month/two-digit-year (for example, `03/01/23`). Th
 
 [`index.html`](index.html) is an independently implemented browser dashboard. It loads the CSV in this repository and provides interactive region and category filters, KPI cards, category and regional comparisons, a monthly sales trend, and a loss-making sub-category table.
 
-To enable its live preview, open **Settings → Pages** in this repository and select **Deploy from a branch → main → /(root)**, then save. Once GitHub Pages finishes publishing, the dashboard will be available at:
+**Live dashboard:** [Open the interactive Retail Sales dashboard](https://shahina-eng.github.io/retail-sales-analysis/)
 
-[https://shahina-eng.github.io/retail-sales-analysis/](https://shahina-eng.github.io/retail-sales-analysis/)
+This browser dashboard is separate from the Power BI report. Both are portfolio outputs based on retail sales analysis, but their data versions should be reconciled before comparing their totals.
 
 [`documentation/validated_findings.md`](documentation/validated_findings.md) contains the dataset-specific baseline findings. The SQL analysis is in [`sql/01_sales_analysis.sql`](sql/01_sales_analysis.sql) and the monthly trend query is in [`sql/02_monthly_trends.sql`](sql/02_monthly_trends.sql).
 
-## Power BI report plan
+## Power BI report
 
-[`powerbi/measure_reference.md`](powerbi/measure_reference.md) contains proposed DAX measures and a four-page report plan:
+The repository includes the Power BI report file [`superstoresdashboard.pbix`](powerbi/superstoresdashboard.pbix), together with the supporting Power Query, DAX and report-guide files. The PBIX has four report pages and includes a `SuperstoreData` table and a `Calendar` table.
 
-1. Executive Overview
-2. Product Performance
-3. Customer and Region
-4. Shipping and Discounts
+- [Download the Power BI report (.pbix)](powerbi/superstoresdashboard.pbix)
+- [Power Query transformations](powerbi/Power_Query_M.pq)
+- [DAX measures](powerbi/measures.dax)
+- [Measure reference](powerbi/measure_reference.md)
+- [Report build guide](powerbi/report_build_guide.md)
 
-**The Power BI Desktop report has not yet been created or validated.** Power BI Desktop is a Windows application; the interactive browser preview in `index.html` is separate from a .pbix report.
+**Data validation note:** The PBIX currently displays a date axis that appears to cover 2014–2017, and its visible KPI totals differ from the CSV baseline documented above. The report's source data and measures still need to be checked and aligned with `Superstore_Sales.csv`. Until that work is complete, do not treat the PBIX figures as validated results for the repository CSV. The PBIX in GitHub is a manually uploaded snapshot; it does not automatically synchronise with Power BI Service.
 
 ## Validation and project status
 
@@ -161,8 +160,10 @@ To enable its live preview, open **Settings → Pages** in this repository and s
 - [x] Interactive browser dashboard added
 - [x] Dashboard linked from the personal portfolio website
 - [x] Run both SQL scripts in GitHub Actions using SQLite and verify baseline figures
-- [ ] Enable GitHub Pages and verify the published browser dashboard
-- [ ] Build and validate a Power BI Desktop report
+- [x] Enable GitHub Pages and publish the interactive browser dashboard
+- [x] Upload the Power BI PBIX report and supporting Power Query/DAX files to GitHub
+- [ ] Reconcile the PBIX data source with `Superstore_Sales.csv`
+- [ ] Validate the PBIX measures and Calendar relationship against the CSV baseline
 - [ ] Add genuine screenshots of the completed Power BI report
 
 The CSV baseline values in this README and in `documentation/validated_findings.md` were computed from the uploaded file. Both SQL scripts have now been executed successfully by the repository's GitHub Actions validation workflow, using an in-memory SQLite database. The workflow also checked the row count, distinct orders, distinct customers, total sales and total profit against the documented baseline.
@@ -173,4 +174,4 @@ The project's selection of business questions and dashboard structure was inform
 
 ## Next steps
 
-Reproduce the SQL findings in SQLite, verify the GitHub Pages preview, and build an independently customised Power BI report from the same dataset.
+Verify that the PBIX uses the same `Superstore_Sales.csv` file as the SQL and browser analysis, validate its DAX measures and date relationship, then add report screenshots and a concise summary of Power BI insights.
